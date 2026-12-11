@@ -1,6 +1,6 @@
 {
   "name": "Dev Orbit",
-  "description": "A student-led university community to explore AI and technology, share what we’re learning, and build together.",
+  "description": "A student-led Pakistani community for university and entrance students to explore AI and technology, share what we’re learning, and build together.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

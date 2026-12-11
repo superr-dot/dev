@@ -2,6 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { AlertCircle, ArrowRight, CheckCircle2, Info, Loader2 } from 'lucide-react';
 import {
+  CURIOSITY_STARTERS,
+  FEATURED_CAMPUS_OPTIONS,
+  PAKISTANI_UNIVERSITIES,
+} from '../data';
+import {
   submitWaitlistEntry,
   type WaitlistSubmissionResult,
 } from '../services/waitlistService';
@@ -11,11 +16,7 @@ import {
   type WaitlistFieldErrors,
   type WaitlistFormInput,
 } from '../utils/waitlistValidation';
-import {
-  CURIOSITY_STARTERS,
-  hasCuriosityTopic,
-  toggleCuriosityTopic,
-} from '../utils/curiosityTopics';
+import { hasCuriosityTopic, toggleCuriosityTopic } from '../utils/curiosityTopics';
 
 interface WaitlistSectionProps {
   nameInputRef: React.RefObject<HTMLInputElement | null>;
@@ -41,7 +42,6 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
   const [result, setResult] = useState<WaitlistSubmissionResult | null>(null);
   const dbReady = isFirebaseConfigured();
 
-  // Allow clicking "Add to my curiosity note" in the trending tracks section to append cleanly
   useEffect(() => {
     if (!externalCuriosityTopic) return;
     setResult((prev) => (prev?.status === 'saved' ? prev : null));
@@ -131,7 +131,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
           <div className="lg:col-span-5 space-y-6">
             <div>
               <p className="font-mono text-xs text-[#75FF00] tracking-[0.06em] mb-3">
-                01. Early access
+                01. Early access · Pakistan
               </p>
               <h2
                 id="waitlist-heading"
@@ -142,9 +142,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
             </div>
 
             <p className="text-base leading-[1.65] text-neutral-300 max-w-[44ch]">
-              The smartest room on campus isn’t a lecture hall—it’s the table where curious people
-              compare notes. Leave your details to join the first student cohort when Dev Orbit
-              opens.
+              The smartest room on campus isn’t a lecture hall—it’s the table where curious students
+              compare notes. Open to undergrads across Pakistani universities and incoming entrance
+              students preparing for university.
             </p>
 
             {!dbReady && (
@@ -163,9 +163,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
             <div className="pt-4 border-t border-white/10 space-y-2">
               <h3 className="text-sm font-semibold text-white">How we use your details</h3>
               <p className="text-xs sm:text-sm leading-[1.6] text-neutral-400 max-w-[46ch]">
-                Your name, email, university, and optional curiosity note are used only to notify
-                you when Dev Orbit launches and to help shape our first sessions around what
-                students actually want to explore. We won’t share or sell your email.
+                Your name, email, university or entrance track, and optional curiosity note are used
+                only to notify you when Dev Orbit opens and to shape our first student sessions
+                around what you want to learn. We won’t share or sell your email.
               </p>
             </div>
           </div>
@@ -191,15 +191,15 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       </h3>
                       <p className="text-base text-neutral-300 leading-relaxed">
                         We saved <span className="text-white font-medium">{result.email}</span> (
-                        {result.university}). We’ll email you as soon as Dev Orbit opens for the
-                        first group of students.
+                        {result.university}). We’ll reach out as soon as Dev Orbit opens for the
+                        first cohort of students across Pakistan.
                       </p>
                     </div>
                   </div>
 
                   <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <p className="text-sm text-neutral-400">
-                      Know a friend in another major who’d be into this?
+                      Know a classmate or friend preparing for university who’d love this?
                     </p>
                     <button
                       type="button"
@@ -233,7 +233,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                         onChange={(e) => updateField('name', e.target.value)}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'waitlist-name-error' : undefined}
-                        placeholder="Maya Lin"
+                        placeholder="Areeba Khan"
                         className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
                           errors.name
                             ? 'border-red-400 focus:border-red-400'
@@ -272,7 +272,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                         onChange={(e) => updateField('email', e.target.value)}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'waitlist-email-error' : undefined}
-                        placeholder="maya@university.edu"
+                        placeholder="areeba@student.nust.edu.pk"
                         className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
                           errors.email
                             ? 'border-red-400 focus:border-red-400'
@@ -292,18 +292,48 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     </div>
                   </div>
 
-                  {/* University */}
+                  {/* University / Entrance track with Pakistani quick-select + searchable datalist */}
                   <div>
                     <label
                       htmlFor="waitlist-university"
                       className="block text-sm font-medium text-neutral-200 mb-2"
                     >
-                      University <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                      University or Entrance Track{' '}
+                      <span className="text-[#75FF00]" aria-hidden="true">*</span>
                     </label>
+
+                    <div
+                      className="flex flex-wrap gap-2 mb-3"
+                      role="group"
+                      aria-label="Quick select Pakistani university or entrance track"
+                    >
+                      {FEATURED_CAMPUS_OPTIONS.map((campus) => {
+                        const selected =
+                          form.university.trim().toLowerCase() ===
+                          campus.fullName.toLowerCase();
+                        return (
+                          <button
+                            key={campus.shortName}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => updateField('university', campus.fullName)}
+                            className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                              selected
+                                ? 'border-[#75FF00] bg-[#75FF00]/15 text-[#75FF00]'
+                                : 'border-white/15 bg-[#050505] text-neutral-300 hover:border-white/35 hover:text-white'
+                            }`}
+                          >
+                            {campus.shortName}
+                          </button>
+                        );
+                      })}
+                    </div>
+
                     <input
                       id="waitlist-university"
                       name="university"
                       type="text"
+                      list="pk-universities"
                       required
                       autoComplete="organization"
                       maxLength={WAITLIST_CONSTRAINTS.university.maxLength}
@@ -313,13 +343,19 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       aria-describedby={
                         errors.university ? 'waitlist-university-error' : undefined
                       }
-                      placeholder="University of Michigan, UC Berkeley, Georgia Tech..."
+                      placeholder="Tap above or type any university (NUST, FAST, LUMS, NED, ITU, FSc/A-Levels...)"
                       className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
                         errors.university
                           ? 'border-red-400 focus:border-red-400'
                           : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
                       }`}
                     />
+                    <datalist id="pk-universities">
+                      {PAKISTANI_UNIVERSITIES.map((uni) => (
+                        <option key={uni.fullName} value={uni.fullName} />
+                      ))}
+                    </datalist>
+
                     {errors.university && (
                       <p
                         id="waitlist-university-error"
@@ -349,7 +385,6 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       )}
                     </div>
 
-                    {/* Interactive topic starter toggles */}
                     <div
                       className="flex flex-wrap gap-2 mb-3"
                       role="group"

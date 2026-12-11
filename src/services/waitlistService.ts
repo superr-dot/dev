@@ -63,10 +63,6 @@ function rememberLocalHash(emailHash: string): void {
   }
 }
 
-export function hasLocalWaitlistSubmission(): boolean {
-  return readLocalHashes().size > 0;
-}
-
 export async function submitWaitlistEntry(
   input: WaitlistFormInput
 ): Promise<WaitlistSubmissionResult> {

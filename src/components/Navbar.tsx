@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
+import { NAV_LINKS } from '../data';
 import { DevOrbitLogo } from './DevOrbitLogo';
 
 interface NavbarProps {
@@ -28,30 +29,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onJumpToWaitlist }) => {
 
         {/* Zone 2: 4 concise single-line navigation links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-          <a
-            href="#what-is-dev-orbit"
-            className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
-          >
-            What is it
-          </a>
-          <a
-            href="#themes"
-            className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
-          >
-            Themes
-          </a>
-          <a
-            href="#whats-trending"
-            className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
-          >
-            Tracks
-          </a>
-          <a
-            href="#who-should-join"
-            className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
-          >
-            Who joins
-          </a>
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         {/* Zone 3: 1 primary action */}

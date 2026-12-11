@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { DevOrbitLogo } from './DevOrbitLogo';
+import { FOOTER_LINKS } from '../data';
 
 interface FinalCtaAndFooterProps {
   onJumpToWaitlist: () => void;
@@ -97,7 +98,7 @@ export const FinalCtaAndFooter: React.FC<FinalCtaAndFooterProps> = ({
                     <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                   </button>
                   <p className="text-xs sm:text-sm text-neutral-400">
-                    All majors. All skill levels. Curiosity required.
+                    All majors. University &amp; entrance students welcome. Curiosity required.
                   </p>
                 </>
               )}
@@ -114,41 +115,20 @@ export const FinalCtaAndFooter: React.FC<FinalCtaAndFooterProps> = ({
               /
             </span>
             <p className="text-sm text-neutral-400">
-              Student-led university AI &amp; technology community
+              Student-led Pakistani AI &amp; technology community
             </p>
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a
-              href="#what-is-dev-orbit"
-              className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
-            >
-              What is it
-            </a>
-            <a
-              href="#themes"
-              className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
-            >
-              Themes
-            </a>
-            <a
-              href="#whats-trending"
-              className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
-            >
-              Tracks
-            </a>
-            <a
-              href="#who-should-join"
-              className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
-            >
-              Who joins
-            </a>
-            <a
-              href="#waitlist"
-              className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
-            >
-              Waitlist
-            </a>
+            {FOOTER_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm text-neutral-400 hover:text-white transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
         </div>
       </footer>

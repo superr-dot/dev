@@ -3,15 +3,33 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (event) {
+          if (
+            event &&
+            typeof event.filename === 'string' &&
+            event.filename.indexOf('chrome-extension://') === 0 &&
+            typeof event.message === 'string' &&
+            event.message.indexOf('Cannot set property fetch') !== -1
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
     <title>Dev Orbit — AI is moving fast. Find your people.</title>
     <meta
       name="description"
-      content="Dev Orbit is a student-led university community to explore AI and technology, share what we’re learning, and discover what we can build together."
+      content="Dev Orbit is a student-led Pakistani community for university and entrance students to explore AI and technology, share what we’re learning, and build together."
     />
     <meta property="og:title" content="Dev Orbit — AI is moving fast. Find your people." />
     <meta
       property="og:description"
-      content="Dev Orbit is a student-led university community to explore AI and technology, share what we’re learning, and discover what we can build together."
+      content="Dev Orbit is a student-led Pakistani community for university and entrance students to explore AI and technology, share what we’re learning, and build together."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />

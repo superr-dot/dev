@@ -1,33 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-interface AudienceGroup {
-  role: string;
-  note: string;
-}
-
-const AUDIENCE_GROUPS: AudienceGroup[] = [
-  {
-    role: 'Beginners',
-    note: 'You’ve tried a few AI tools or read a few articles and want a clear, welcoming place to learn the fundamentals—no coding background required.',
-  },
-  {
-    role: 'Builders',
-    note: 'You like shipping side projects, testing APIs, or writing code, and want peers to trade feedback and build experiments with.',
-  },
-  {
-    role: 'Designers',
-    note: 'You think about interfaces, workflows, and how people actually interact with new technology—not just what runs under the hood.',
-  },
-  {
-    role: 'Researchers',
-    note: 'You want to dig into papers, evaluation, ethics, policy, or the deeper technical and social questions shaping AI.',
-  },
-  {
-    role: 'Curious students',
-    note: 'You’re studying humanities, business, medicine, law, or anything else—and you’re curious how fast-moving tech touches your world.',
-  },
-];
+import { AUDIENCE_GROUPS } from '../data';
 
 export const WhoShouldJoinSection: React.FC = () => {
   return (
@@ -56,9 +29,9 @@ export const WhoShouldJoinSection: React.FC = () => {
               Who should join?
             </h2>
             <p className="text-base leading-[1.65] text-neutral-300">
-              You don’t need a computer science major, a GitHub portfolio, or prior experience with
-              AI. Every person who builds something impressive started by asking a “basic” question
-              with people who didn’t make them feel small.
+              You don’t need a computer science degree, a GitHub portfolio, or even to have started
+              semester one yet. Whether you are already at a Pakistani university or preparing for
+              entrance tests, you belong in the room.
             </p>
           </div>
 

@@ -46,8 +46,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJumpToWaitlist }) =>
               transition={{ duration: 0.4, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="mt-5 sm:mt-6 text-base sm:text-lg leading-[1.6] text-neutral-200 max-w-[54ch]"
             >
-              Dev Orbit is a student community to explore AI and technology, share what we’re
-              learning, and discover what we can build together.
+              Dev Orbit is a student-led community across Pakistan to explore AI and technology,
+              share what we’re learning, and discover what we can build together.
             </motion.p>
 
             <motion.p
@@ -56,8 +56,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJumpToWaitlist }) =>
               transition={{ duration: 0.4, delay: 0.13, ease: [0.16, 1, 0.3, 1] }}
               className="mt-2.5 text-sm sm:text-base leading-[1.55] text-neutral-400 max-w-[52ch]"
             >
-              You weren’t meant to figure out the next decade alone in a library corner—learning
-              moves faster when curious students compare notes in the same room.
+              Whether you’re already in university or preparing for entrance tests—learning moves
+              faster when curious students compare notes in the same room.
             </motion.p>
 
             <motion.div
@@ -76,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onJumpToWaitlist }) =>
               </button>
 
               <p className="text-sm text-neutral-400 tracking-[0.01em]">
-                All majors. All skill levels. Curiosity required.
+                All majors. University &amp; entrance students welcome. Curiosity required.
               </p>
             </motion.div>
           </div>

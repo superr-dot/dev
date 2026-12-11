@@ -75,3 +75,28 @@ test('hashEmail produces deterministic 64-character lowercase SHA-256 hex digest
   assert.equal(h1.length, 64);
   assert.match(h1, /^[a-f0-9]{64}$/);
 });
+
+test('all curated Pakistani universities and entrance student options satisfy validation constraints', async () => {
+  const { PAKISTANI_UNIVERSITIES, FEATURED_CAMPUS_OPTIONS } = await import('../data/universities');
+  assert.ok(PAKISTANI_UNIVERSITIES.length >= 20);
+  assert.ok(
+    FEATURED_CAMPUS_OPTIONS.some((u) => u.shortName === 'Entrance / Pre-University'),
+    'Expected featured campus options to include Entrance / Pre-University'
+  );
+
+  for (const campus of PAKISTANI_UNIVERSITIES) {
+    const result = validateWaitlistForm({
+      name: 'Areeba Khan',
+      email: 'areeba@student.nust.edu.pk',
+      university: campus.fullName,
+      curiosity: 'AI agents & workflows',
+    });
+    assert.equal(
+      result.isValid,
+      true,
+      `Expected "${campus.fullName}" to pass waitlist validation`
+    );
+    assert.ok(campus.fullName.length <= WAITLIST_CONSTRAINTS.university.maxLength);
+  }
+});
+

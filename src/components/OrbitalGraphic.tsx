@@ -1,31 +1,6 @@
 import React, { useId, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-
-type PillarKey = 'explore' | 'connect' | 'create';
-
-const PILLAR_NOTES: Record<
-  PillarKey,
-  { label: string; summary: string; primaryTilt: number; secondaryTilt: number }
-> = {
-  explore: {
-    label: 'Explore',
-    summary: 'Live model teardowns & honest tech conversations',
-    primaryTilt: -28,
-    secondaryTilt: 32,
-  },
-  connect: {
-    label: 'Connect',
-    summary: 'Every major in one room—zero gatekeeping',
-    primaryTilt: -14,
-    secondaryTilt: 46,
-  },
-  create: {
-    label: 'Create',
-    summary: 'Weekend builds, prototypes & open demos',
-    primaryTilt: -38,
-    secondaryTilt: 22,
-  },
-};
+import { HERO_PILLARS, type HeroPillarKey } from '../data';
 
 /**
  * Sculptural Moving Dev Orbit Logo Monument.
@@ -34,7 +9,7 @@ const PILLAR_NOTES: Record<
  * scoped hover perspective tilt (disabled under prefers-reduced-motion).
  */
 export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const [activePillar, setActivePillar] = useState<PillarKey>('explore');
+  const [activePillar, setActivePillar] = useState<HeroPillarKey>('explore');
   const prefersReducedMotion = useReducedMotion();
   const uid = useId().replace(/:/g, '');
   const primaryPathId = `monument-primary-${uid}`;
@@ -64,7 +39,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
     pointerY.set(0);
   };
 
-  const activeConfig = PILLAR_NOTES[activePillar];
+  const activeConfig = HERO_PILLARS[activePillar];
 
   return (
     <div
@@ -342,7 +317,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
       {/* Interactive pillar readout synced to orbital plane inclination */}
       <div className="mt-2 w-full max-w-[360px] border border-white/14 bg-[#0A0A0A]/95 p-3">
         <div className="grid grid-cols-3 gap-1" role="tablist" aria-label="Dev Orbit pillars">
-          {(Object.keys(PILLAR_NOTES) as PillarKey[]).map((key) => {
+          {(Object.keys(HERO_PILLARS) as HeroPillarKey[]).map((key) => {
             const selected = activePillar === key;
             return (
               <button
@@ -357,7 +332,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                     : 'bg-transparent text-neutral-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {PILLAR_NOTES[key].label}
+                {HERO_PILLARS[key].label}
               </button>
             );
           })}

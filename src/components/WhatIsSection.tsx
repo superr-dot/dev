@@ -1,23 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-
-const LEARNING_PRINCIPLES = [
-  {
-    index: '01',
-    title: 'Drop the solo grind',
-    body: 'Watching tutorials alone creates the illusion of progress. Explaining a rough idea to another student in five minutes is what makes it actually click.',
-  },
-  {
-    index: '02',
-    title: 'Borrow other majors’ lenses',
-    body: 'A computer science major, a designer, and an economics student looking at the same AI model notice three completely different breakthroughs.',
-  },
-  {
-    index: '03',
-    title: 'Momentum beats perfection',
-    body: 'Imposter syndrome thrives in silence. Low-stakes demos and weekly curiosity loops turn “I don’t know where to start” into real confidence.',
-  },
-];
+import { LEARNING_PRINCIPLES } from '../data';
 
 export const WhatIsSection: React.FC = () => {
   return (
@@ -56,13 +39,13 @@ export const WhatIsSection: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-6 border-t border-white/10">
                 <p className="text-base leading-[1.65] text-neutral-300">
                   Most conversations about AI online swing between breathless hype and dense
-                  research jargon. On campus, curious students are often figuring things out alone
-                  in different departments.
+                  research jargon. Across Pakistan, curious university and entrance students are
+                  often figuring things out alone on separate campuses.
                 </p>
                 <p className="text-base leading-[1.65] text-neutral-300">
                   Dev Orbit brings those people into the same room—student-led, open to every
-                  major, and built around how students actually learn best: together, out loud, and
-                  hands-on.
+                  major and pre-university track, and built around how students actually learn
+                  best: together, out loud, and hands-on.
                 </p>
               </div>
             </div>

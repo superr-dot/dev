@@ -1,17 +1,5 @@
 import React from 'react';
-
-const TRENDING_TOPICS = [
-  'AI Agents & Tool Use',
-  'Open-Weight Models',
-  'Multimodal Systems',
-  'Design × Engineering',
-  'Weekend Micro-Builds',
-  'Local Inference on Laptops',
-  'AI Policy & Ethics',
-  'Campus Problem Solving',
-  'Reasoning & Evaluation',
-  'Creative Coding',
-];
+import { TRENDING_TOPICS } from '../data';
 
 /**
  * Continuous editorial ticker showcasing trending AI & tech topics students

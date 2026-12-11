@@ -1,14 +1,6 @@
-export const CURIOSITY_STARTERS = [
-  'AI agents & workflows',
-  'Building my first app',
-  'Open-source models',
-  'Design & UX for AI',
-  'AI in my major',
-  'Weekend builds',
-  'Ethics & AI policy',
-] as const;
+import { CURIOSITY_STARTERS, type CuriosityStarter } from '../data/communityContent';
 
-export type CuriosityStarter = (typeof CURIOSITY_STARTERS)[number];
+export { CURIOSITY_STARTERS, type CuriosityStarter };
 
 /**
  * Pure helper to check whether a topic starter is currently represented in the

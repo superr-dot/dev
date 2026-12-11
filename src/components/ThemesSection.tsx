@@ -1,57 +1,7 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus } from 'lucide-react';
-
-interface ThemeItem {
-  id: string;
-  index: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  whatItLooksLike: string[];
-}
-
-const THEMES: ThemeItem[] = [
-  {
-    id: 'explore',
-    index: '01',
-    title: 'Explore',
-    subtitle: 'AI and emerging tech',
-    description:
-      'Break down how new models, tools, and systems actually work—what they do well, where they fail, and what’s worth paying attention to beyond headlines.',
-    whatItLooksLike: [
-      'Live tool teardowns: testing new releases together instead of skimming hype threads',
-      'Plain-English paper read-throughs anyone can follow',
-      'Honest discussions about limits, bias, and where AI actually helps',
-    ],
-  },
-  {
-    id: 'connect',
-    index: '02',
-    title: 'Connect',
-    subtitle: 'Students across majors and experience levels',
-    description:
-      'Meet undergrads from computer science, design, biology, economics, policy, and the arts. Good technical conversations get sharper when different backgrounds are in the room.',
-    whatItLooksLike: [
-      'Cross-major curiosity mixers with zero resume flexing',
-      'Study and build partners matched by what you want to learn next',
-      'A place to ask basic questions without feeling behind',
-    ],
-  },
-  {
-    id: 'create',
-    index: '03',
-    title: 'Create',
-    subtitle: 'Ideas, experiments, and projects',
-    description:
-      'Turn questions into small prototypes, weekend builds, and shared studies. You don’t need a startup pitch—just something you want to test with other people.',
-    whatItLooksLike: [
-      'Low-pressure weekend micro-builds focused on shipping one real idea',
-      'Open demo nights where half-finished experiments are celebrated',
-      'Small student teams collaborating across code, design, and research',
-    ],
-  },
-];
+import { THEMES } from '../data';
 
 export const ThemesSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string>('explore');

@@ -30,8 +30,8 @@ export const ManifestoBand: React.FC = () => {
 
           <div className="lg:max-w-[34ch] space-y-3 border-t lg:border-t-0 lg:border-l border-white/12 pt-5 lg:pt-0 lg:pl-8">
             <p className="text-sm sm:text-base leading-[1.6] text-neutral-300">
-              Built by undergraduates who got tired of watching technology move from the sidelines
-              while everyone studied it in isolation.
+              Built by Pakistani university and entrance students who got tired of watching
+              technology move from the sidelines while everyone studied it in isolation.
             </p>
             <p className="font-mono text-xs text-[#75FF00] tracking-[0.04em]">
               Explore · Connect · Create

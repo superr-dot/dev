@@ -1,59 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
-
-interface TrendingTrack {
-  id: string;
-  index: string;
-  title: string;
-  tagline: string;
-  description: string;
-  exampleBuild: string;
-  span: 'wide' | 'narrow';
-}
-
-const TRENDING_TRACKS: TrendingTrack[] = [
-  {
-    id: 'agents',
-    index: '01',
-    title: 'AI Agents & Tool Use',
-    tagline: 'Move past single prompts into software that plans and acts.',
-    description:
-      'Break down how modern agents call APIs, inspect files, verify outputs, and fail in real environments—then build small, reliable workflows together.',
-    exampleBuild: 'Example session: Live teardown of a multi-step research assistant',
-    span: 'wide',
-  },
-  {
-    id: 'open-models',
-    index: '02',
-    title: 'Open-Weight & Local Models',
-    tagline: 'Understand what happens under the hood on your own laptop.',
-    description:
-      'Run quantized models locally, compare reasoning traces, and see how fine-tuning and retrieval actually behave without black-box mystery.',
-    exampleBuild: 'Example session: Running fast local models on student hardware',
-    span: 'narrow',
-  },
-  {
-    id: 'interfaces',
-    index: '03',
-    title: 'Human-Centered AI Design',
-    tagline: 'Not every product should be a chat window.',
-    description:
-      'Pair designers and engineers to rethink interfaces, latency, trust, and creative workflows—exploring how tools feel when real people use them.',
-    exampleBuild: 'Example session: Redesigning a clunky prompt box into a tactile canvas',
-    span: 'narrow',
-  },
-  {
-    id: 'cross-major',
-    index: '04',
-    title: 'AI Across Every Discipline',
-    tagline: 'Where technology meets biology, policy, media, and campus life.',
-    description:
-      'The most interesting problems live outside CS departments. Explore real applications and sharp ethical questions alongside students from every major.',
-    exampleBuild: 'Example session: Cross-major roundtable on AI in science, law, and design',
-    span: 'wide',
-  },
-];
+import { TRENDING_TRACKS } from '../data';
 
 interface TrendingTracksSectionProps {
   onSelectTopicForWaitlist: (topic: string) => void;
