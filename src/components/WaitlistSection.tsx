@@ -1,0 +1,469 @@
+import React, { useEffect, useState } from 'react';
+import { motion } from 'motion/react';
+import { AlertCircle, ArrowRight, CheckCircle2, Info, Loader2 } from 'lucide-react';
+import {
+  submitWaitlistEntry,
+  type WaitlistSubmissionResult,
+} from '../services/waitlistService';
+import { isFirebaseConfigured } from '../services/firebase';
+import {
+  WAITLIST_CONSTRAINTS,
+  type WaitlistFieldErrors,
+  type WaitlistFormInput,
+} from '../utils/waitlistValidation';
+import {
+  CURIOSITY_STARTERS,
+  hasCuriosityTopic,
+  toggleCuriosityTopic,
+} from '../utils/curiosityTopics';
+
+interface WaitlistSectionProps {
+  nameInputRef: React.RefObject<HTMLInputElement | null>;
+  externalCuriosityTopic?: { topic: string; nonce: number } | null;
+  onSignupComplete?: (email: string) => void;
+}
+
+const INITIAL_FORM: WaitlistFormInput = {
+  name: '',
+  email: '',
+  university: '',
+  curiosity: '',
+};
+
+export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
+  nameInputRef,
+  externalCuriosityTopic,
+  onSignupComplete,
+}) => {
+  const [form, setForm] = useState<WaitlistFormInput>(INITIAL_FORM);
+  const [errors, setErrors] = useState<WaitlistFieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [result, setResult] = useState<WaitlistSubmissionResult | null>(null);
+  const dbReady = isFirebaseConfigured();
+
+  // Allow clicking "Add to my curiosity note" in the trending tracks section to append cleanly
+  useEffect(() => {
+    if (!externalCuriosityTopic) return;
+    setResult((prev) => (prev?.status === 'saved' ? prev : null));
+    setForm((prev) => {
+      if (hasCuriosityTopic(prev.curiosity, externalCuriosityTopic.topic)) {
+        return prev;
+      }
+      return {
+        ...prev,
+        curiosity: toggleCuriosityTopic(
+          prev.curiosity,
+          externalCuriosityTopic.topic,
+          WAITLIST_CONSTRAINTS.curiosity.maxLength
+        ),
+      };
+    });
+  }, [externalCuriosityTopic]);
+
+  const updateField = (field: keyof WaitlistFormInput, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+    if (result && result.status !== 'saved') {
+      setResult(null);
+    }
+  };
+
+  const handleToggleStarter = (topic: string) => {
+    updateField(
+      'curiosity',
+      toggleCuriosityTopic(form.curiosity, topic, WAITLIST_CONSTRAINTS.curiosity.maxLength)
+    );
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (submitting) return;
+
+    setSubmitting(true);
+    setResult(null);
+
+    try {
+      const outcome = await submitWaitlistEntry(form);
+      if (outcome.status === 'validation_error') {
+        setErrors(outcome.errors);
+      } else {
+        setErrors({});
+        setResult(outcome);
+        if (outcome.status === 'saved') {
+          onSignupComplete?.(outcome.email);
+        }
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setErrors({});
+    setResult(null);
+    requestAnimationFrame(() => {
+      nameInputRef.current?.focus();
+    });
+  };
+
+  return (
+    <section
+      id="waitlist"
+      aria-labelledby="waitlist-heading"
+      className="relative z-10 border-b border-white/12 bg-[#080808]/92 scroll-mt-16"
+    >
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+        >
+          {/* Left editorial column */}
+          <div className="lg:col-span-5 space-y-6">
+            <div>
+              <p className="font-mono text-xs text-[#75FF00] tracking-[0.06em] mb-3">
+                01. Early access
+              </p>
+              <h2
+                id="waitlist-heading"
+                className="font-display font-bold text-white text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.01em] [text-wrap:balance]"
+              >
+                Join the waitlist.
+              </h2>
+            </div>
+
+            <p className="text-base leading-[1.65] text-neutral-300 max-w-[44ch]">
+              The smartest room on campus isn’t a lecture hall—it’s the table where curious people
+              compare notes. Leave your details to join the first student cohort when Dev Orbit
+              opens.
+            </p>
+
+            {!dbReady && (
+              <div
+                role="status"
+                className="border border-amber-400/40 bg-amber-950/25 p-4 text-sm text-amber-100 leading-relaxed flex items-start gap-3"
+              >
+                <Info className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+                <p>
+                  Waitlist storage is currently disconnected in this environment. The form is ready
+                  to connect, and submissions will not be saved until a database is configured.
+                </p>
+              </div>
+            )}
+
+            <div className="pt-4 border-t border-white/10 space-y-2">
+              <h3 className="text-sm font-semibold text-white">How we use your details</h3>
+              <p className="text-xs sm:text-sm leading-[1.6] text-neutral-400 max-w-[46ch]">
+                Your name, email, university, and optional curiosity note are used only to notify
+                you when Dev Orbit launches and to help shape our first sessions around what
+                students actually want to explore. We won’t share or sell your email.
+              </p>
+            </div>
+          </div>
+
+          {/* Right waitlist form column */}
+          <div className="lg:col-span-7">
+            <div className="border border-white/14 bg-[#0C0C0C] p-6 sm:p-8">
+              {result?.status === 'saved' ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  data-testid="waitlist-success"
+                  className="py-4 space-y-6"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <CheckCircle2
+                      className="w-6 h-6 text-[#75FF00] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-2">
+                      <h3 className="font-display font-bold text-3xl text-white leading-tight">
+                        You’re on the waitlist, {result.name}.
+                      </h3>
+                      <p className="text-base text-neutral-300 leading-relaxed">
+                        We saved <span className="text-white font-medium">{result.email}</span> (
+                        {result.university}). We’ll email you as soon as Dev Orbit opens for the
+                        first group of students.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                    <p className="text-sm text-neutral-400">
+                      Know a friend in another major who’d be into this?
+                    </p>
+                    <button
+                      type="button"
+                      onClick={handleReset}
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 border border-white/20 text-sm font-medium text-white hover:border-[#75FF00] hover:text-[#75FF00] active:scale-[0.98] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      Register another student
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {/* Name */}
+                    <div>
+                      <label
+                        htmlFor="waitlist-name"
+                        className="block text-sm font-medium text-neutral-200 mb-2"
+                      >
+                        Name <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        ref={nameInputRef}
+                        id="waitlist-name"
+                        name="name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        maxLength={WAITLIST_CONSTRAINTS.name.maxLength}
+                        value={form.name}
+                        onChange={(e) => updateField('name', e.target.value)}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'waitlist-name-error' : undefined}
+                        placeholder="Maya Lin"
+                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                          errors.name
+                            ? 'border-red-400 focus:border-red-400'
+                            : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                        }`}
+                      />
+                      {errors.name && (
+                        <p
+                          id="waitlist-name-error"
+                          role="alert"
+                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                        >
+                          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>{errors.name}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Email */}
+                    <div>
+                      <label
+                        htmlFor="waitlist-email"
+                        className="block text-sm font-medium text-neutral-200 mb-2"
+                      >
+                        Email <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="waitlist-email"
+                        name="email"
+                        type="email"
+                        inputMode="email"
+                        required
+                        autoComplete="email"
+                        maxLength={WAITLIST_CONSTRAINTS.email.maxLength}
+                        value={form.email}
+                        onChange={(e) => updateField('email', e.target.value)}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'waitlist-email-error' : undefined}
+                        placeholder="maya@university.edu"
+                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                          errors.email
+                            ? 'border-red-400 focus:border-red-400'
+                            : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                        }`}
+                      />
+                      {errors.email && (
+                        <p
+                          id="waitlist-email-error"
+                          role="alert"
+                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                        >
+                          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>{errors.email}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* University */}
+                  <div>
+                    <label
+                      htmlFor="waitlist-university"
+                      className="block text-sm font-medium text-neutral-200 mb-2"
+                    >
+                      University <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="waitlist-university"
+                      name="university"
+                      type="text"
+                      required
+                      autoComplete="organization"
+                      maxLength={WAITLIST_CONSTRAINTS.university.maxLength}
+                      value={form.university}
+                      onChange={(e) => updateField('university', e.target.value)}
+                      aria-invalid={Boolean(errors.university)}
+                      aria-describedby={
+                        errors.university ? 'waitlist-university-error' : undefined
+                      }
+                      placeholder="University of Michigan, UC Berkeley, Georgia Tech..."
+                      className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                        errors.university
+                          ? 'border-red-400 focus:border-red-400'
+                          : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                      }`}
+                    />
+                    {errors.university && (
+                      <p
+                        id="waitlist-university-error"
+                        role="alert"
+                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{errors.university}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Optional Curiosity field with interactive topic starters */}
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4 mb-2">
+                      <label
+                        htmlFor="waitlist-curiosity"
+                        className="block text-sm font-medium text-neutral-200"
+                      >
+                        What are you curious about?{' '}
+                        <span className="text-neutral-500 font-normal">(Optional)</span>
+                      </label>
+                      {form.curiosity.length > 0 && (
+                        <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                          {form.curiosity.length}/{WAITLIST_CONSTRAINTS.curiosity.maxLength}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Interactive topic starter toggles */}
+                    <div
+                      className="flex flex-wrap gap-2 mb-3"
+                      role="group"
+                      aria-label="Quick curiosity topic starters"
+                    >
+                      {CURIOSITY_STARTERS.map((topic) => {
+                        const active = hasCuriosityTopic(form.curiosity, topic);
+                        return (
+                          <button
+                            key={topic}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => handleToggleStarter(topic)}
+                            className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'border-[#75FF00] bg-[#75FF00]/15 text-[#75FF00]'
+                                : 'border-white/15 bg-[#050505] text-neutral-300 hover:border-white/35 hover:text-white'
+                            }`}
+                          >
+                            {active ? `− ${topic}` : `+ ${topic}`}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <textarea
+                      id="waitlist-curiosity"
+                      name="curiosity"
+                      rows={3}
+                      maxLength={WAITLIST_CONSTRAINTS.curiosity.maxLength}
+                      value={form.curiosity}
+                      onChange={(e) => updateField('curiosity', e.target.value)}
+                      aria-invalid={Boolean(errors.curiosity)}
+                      aria-describedby={errors.curiosity ? 'waitlist-curiosity-error' : undefined}
+                      placeholder="Tap any topics above or write your own—a tool you want to understand, a project idea, or a question you’ve been thinking about"
+                      className={`w-full px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors resize-y ${
+                        errors.curiosity
+                          ? 'border-red-400 focus:border-red-400'
+                          : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                      }`}
+                    />
+                    {errors.curiosity && (
+                      <p
+                        id="waitlist-curiosity-error"
+                        role="alert"
+                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                      >
+                        <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{errors.curiosity}</span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Status / duplicate / backend error feedback */}
+                  {result?.status === 'duplicate' && (
+                    <div
+                      role="status"
+                      aria-live="polite"
+                      data-testid="waitlist-duplicate"
+                      className="border border-[#75FF00]/40 bg-[#75FF00]/8 p-4 flex items-start gap-3 text-sm text-neutral-100"
+                    >
+                      <Info className="w-4 h-4 text-[#75FF00] shrink-0 mt-0.5" aria-hidden="true" />
+                      <p>{result.message} No need to submit again—we’ll email you when we open.</p>
+                    </div>
+                  )}
+
+                  {(result?.status === 'error' || result?.status === 'unconfigured') && (
+                    <div
+                      role="alert"
+                      data-testid="waitlist-error"
+                      className="border border-red-400/50 bg-red-950/30 p-4 flex items-start gap-3 text-sm text-red-100"
+                    >
+                      <AlertCircle
+                        className="w-4 h-4 text-red-300 shrink-0 mt-0.5"
+                        aria-hidden="true"
+                      />
+                      <p>{result.message}</p>
+                    </div>
+                  )}
+
+                  {/* Submit row */}
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[48px] px-7 py-3 bg-[#75FF00] text-[#050505] text-base font-semibold tracking-[-0.01em] hover:bg-[#8BFF26] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed transition-[background-color,transform,opacity] duration-150 cursor-pointer whitespace-nowrap"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin shrink-0" aria-hidden="true" />
+                          <span>Saving your spot...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Join the waitlist</span>
+                          <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        </>
+                      )}
+                    </button>
+
+                    <p className="text-xs text-neutral-400">
+                      Required fields marked with{' '}
+                      <span className="text-[#75FF00]" aria-hidden="true">
+                        *
+                      </span>
+                      <span className="sr-only">an asterisk</span>
+                    </p>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};

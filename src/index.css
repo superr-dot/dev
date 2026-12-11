@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #050505;
+  --color-surface: #0c0c0c;
+  --color-surface-elevated: #121212;
+  --color-lime: #75FF00;
+  --color-lime-hover: #8BFF26;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #75FF00;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle editorial grid backdrop that stays quiet behind typography */
+.bg-orbital-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Restrained GPU-composited orbital rotations */
+@keyframes orbit-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Moving Dev Orbit logo energy trace along elliptical perimeter */
+@keyframes logo-orbit-sweep {
+  from {
+    stroke-dashoffset: 102;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes monument-orbit-sweep {
+  from {
+    stroke-dashoffset: 920;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle sculptural breathing float for the central Dev Orbit lightning bolt */
+@keyframes emblem-bolt-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.orbit-ring-primary {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin-slow 20s linear infinite;
+}
+
+.orbit-ring-secondary {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin-reverse 30s linear infinite;
+}
+
+.orbit-ring-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin-slow 48s linear infinite;
+}
+
+.logo-orbit-trace {
+  animation: logo-orbit-sweep 4.2s linear infinite;
+}
+
+.monument-orbit-trace {
+  animation: monument-orbit-sweep 7.5s linear infinite;
+}
+
+.emblem-bolt-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emblem-bolt-float 5.2s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-ring-primary,
+  .orbit-ring-secondary,
+  .orbit-ring-outer,
+  .logo-orbit-trace,
+  .monument-orbit-trace,
+  .emblem-bolt-float,
+  .marquee-track {
+    animation: none !important;
+  }
+}

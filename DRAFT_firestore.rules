@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmailHash(hash) {
+      return isValidId(hash) && hash.size() == 64 && hash.matches('^[a-f0-9]{64}$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidWaitlistSignup(data, docId) {
+      return data.keys().hasAll(['name', 'email', 'university', 'curiosity', 'emailHash', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'university', 'curiosity', 'emailHash', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 100
+        && data.email is string
+        && data.email.size() >= 5
+        && data.email.size() <= 254
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$')
+        && data.university is string
+        && data.university.size() >= 2
+        && data.university.size() <= 150
+        && data.curiosity is string
+        && data.curiosity.size() >= 0
+        && data.curiosity.size() <= 500
+        && data.emailHash is string
+        && data.emailHash == docId
+        && isValidEmailHash(data.emailHash)
+        && data.createdAt == request.time;
+    }
+
+    // Write-once public waitlist dropbox:
+    // - No public read/list (strict PII isolation)
+    // - No update/delete (enforces atomic duplicate prevention per emailHash)
+    match /waitlist_signups/{emailHash} {
+      allow get: if false;
+      allow list: if false;
+      allow create: if isValidEmailHash(emailHash)
+        && isValidWaitlistSignup(incoming(), emailHash);
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}

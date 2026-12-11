@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "WaitlistSignup": {
+      "title": "WaitlistSignup",
+      "description": "A student submission to join the Dev Orbit waitlist.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Full name of the student."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$",
+          "description": "Normalized lowercase student email address."
+        },
+        "university": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 150,
+          "description": "University or college name."
+        },
+        "curiosity": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional note on what the student is curious about."
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the normalized email, matching the document ID to enforce uniqueness."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the signup was created."
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "university",
+        "curiosity",
+        "emailHash",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/waitlist_signups/{emailHash}": {
+      "schema": {
+        "$ref": "#/entities/WaitlistSignup"
+      },
+      "description": "Write-once public waitlist submissions keyed by SHA-256 email hash to prevent duplicates and protect PII."
+    }
+  }
+}
