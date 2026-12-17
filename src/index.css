@@ -4,29 +4,30 @@
   --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #050505;
-  --color-surface: #0c0c0c;
-  --color-surface-elevated: #121212;
+  --color-canvas: #FFFFFF;
+  --color-surface: #F6F8F4;
+  --color-ink: #0A0B09;
   --color-lime: #75FF00;
-  --color-lime-hover: #8BFF26;
+  --color-lime-hover: #64E000;
+  --color-lime-ink: #2C7A00;
 }
 
 @layer base {
   html {
-    background-color: #050505;
-    color: #ffffff;
+    background-color: #FFFFFF;
+    color: #0A0B09;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #050505;
-    color: #ffffff;
+    background-color: #FFFFFF;
+    color: #0A0B09;
     overflow-x: hidden;
   }
 
   *:focus-visible {
-    outline: 2px solid #75FF00;
+    outline: 2px solid #0A0B09;
     outline-offset: 3px;
   }
 }
@@ -34,8 +35,8 @@
 /* Subtle editorial grid backdrop that stays quiet behind typography */
 .bg-orbital-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(10, 11, 9, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 11, 9, 0.045) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 

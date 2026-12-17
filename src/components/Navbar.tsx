@@ -16,13 +16,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onJumpToWaitlist }) => {
   });
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#050505]/92 backdrop-blur-sm border-b border-white/10">
+    <header className="sticky top-0 z-40 h-16 bg-white/92 backdrop-blur-sm border-b border-[#0A0B09]/10">
       <div className="max-w-[1200px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#top"
           aria-label="Dev Orbit home"
-          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-[#75FF00]"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-[#0A0B09]"
         >
           <DevOrbitLogo size="sm" />
         </a>
@@ -33,7 +33,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onJumpToWaitlist }) => {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-neutral-300 hover:text-white underline-offset-8 hover:underline decoration-[#75FF00] transition-colors whitespace-nowrap shrink-0"
+              className="text-sm font-medium text-neutral-600 hover:text-[#0A0B09] underline-offset-8 hover:underline decoration-[#75FF00] decoration-2 transition-colors whitespace-nowrap shrink-0"
             >
               {item.label}
             </a>
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onJumpToWaitlist }) => {
           <button
             type="button"
             onClick={onJumpToWaitlist}
-            className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 py-2 bg-[#75FF00] text-[#050505] text-sm font-semibold tracking-[-0.01em] hover:bg-[#8BFF26] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center min-h-[40px] px-4 sm:px-5 py-2 bg-[#75FF00] text-[#0A0B09] text-sm font-semibold tracking-[-0.01em] hover:bg-[#64E000] active:scale-[0.98] transition-[background-color,transform] duration-150 cursor-pointer whitespace-nowrap shrink-0"
           >
             Join the waitlist
           </button>

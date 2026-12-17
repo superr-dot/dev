@@ -55,19 +55,19 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
         {/* Minimalist architectural registration corners */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t border-l border-white/30"
+          className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t border-l border-[#0A0B09]/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 w-3.5 h-3.5 border-t border-r border-white/30"
+          className="pointer-events-none absolute top-0 right-0 w-3.5 h-3.5 border-t border-r border-[#0A0B09]/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 w-3.5 h-3.5 border-b border-l border-white/30"
+          className="pointer-events-none absolute bottom-0 left-0 w-3.5 h-3.5 border-b border-l border-[#0A0B09]/35"
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b border-r border-white/30"
+          className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b border-r border-[#0A0B09]/35"
         />
 
         <motion.div
@@ -98,8 +98,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               y1="16"
               x2="210"
               y2="404"
-              stroke="#FFFFFF"
-              strokeOpacity="0.09"
+              stroke="#0A0B09"
+              strokeOpacity="0.1"
               strokeWidth="1"
             />
             <line
@@ -107,8 +107,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               y1="210"
               x2="404"
               y2="210"
-              stroke="#FFFFFF"
-              strokeOpacity="0.09"
+              stroke="#0A0B09"
+              strokeOpacity="0.1"
               strokeWidth="1"
             />
 
@@ -118,8 +118,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 cx="210"
                 cy="210"
                 r="194"
-                stroke="#FFFFFF"
-                strokeOpacity="0.1"
+                stroke="#0A0B09"
+                strokeOpacity="0.14"
                 strokeWidth="1"
                 strokeDasharray="2 10"
               />
@@ -128,16 +128,16 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 y1="10"
                 x2="210"
                 y2="22"
-                stroke="#75FF00"
-                strokeOpacity="0.7"
-                strokeWidth="1.5"
+                stroke="#2C7A00"
+                strokeOpacity="0.85"
+                strokeWidth="1.75"
               />
               <line
                 x1="210"
                 y1="398"
                 x2="210"
                 y2="410"
-                stroke="#FFFFFF"
+                stroke="#0A0B09"
                 strokeOpacity="0.45"
                 strokeWidth="1.2"
               />
@@ -146,7 +146,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 y1="210"
                 x2="22"
                 y2="210"
-                stroke="#FFFFFF"
+                stroke="#0A0B09"
                 strokeOpacity="0.45"
                 strokeWidth="1.2"
               />
@@ -155,20 +155,20 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 y1="210"
                 x2="410"
                 y2="210"
-                stroke="#75FF00"
-                strokeOpacity="0.55"
-                strokeWidth="1.2"
+                stroke="#2C7A00"
+                strokeOpacity="0.7"
+                strokeWidth="1.5"
               />
             </g>
 
             {/* Static structural rings */}
-            <circle cx="210" cy="210" r="168" stroke="#FFFFFF" strokeOpacity="0.14" strokeWidth="1" />
+            <circle cx="210" cy="210" r="168" stroke="#0A0B09" strokeOpacity="0.14" strokeWidth="1" />
             <circle
               cx="210"
               cy="210"
               r="116"
-              stroke="#FFFFFF"
-              strokeOpacity="0.12"
+              stroke="#0A0B09"
+              strokeOpacity="0.14"
               strokeWidth="1"
               strokeDasharray="3 8"
             />
@@ -186,12 +186,12 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 cy="210"
                 rx="148"
                 ry="52"
-                stroke="#FFFFFF"
-                strokeOpacity="0.24"
-                strokeWidth="1.2"
+                stroke="#0A0B09"
+                strokeOpacity="0.28"
+                strokeWidth="1.25"
               />
               {!prefersReducedMotion && (
-                <circle r="3.5" fill="#FFFFFF" fillOpacity="0.9">
+                <circle r="3.5" fill="#0A0B09" fillOpacity="0.85">
                   <animateMotion dur="9.5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1">
                     <mpath href={`#${secondaryPathId}`} />
                   </animateMotion>
@@ -209,8 +209,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               {/* Back half of primary tilted orbit */}
               <path
                 d="M 386 210 A 176 74 0 0 0 34 210"
-                stroke="#FFFFFF"
-                strokeOpacity="0.45"
+                stroke="#0A0B09"
+                strokeOpacity="0.48"
                 strokeWidth="2"
               />
               <ellipse
@@ -218,9 +218,9 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 cy="210"
                 rx="176"
                 ry="74"
-                stroke="#75FF00"
-                strokeOpacity="0.7"
-                strokeWidth="2.2"
+                stroke="#46B800"
+                strokeOpacity="0.85"
+                strokeWidth="2.4"
                 strokeDasharray="150 770"
                 className={prefersReducedMotion ? undefined : 'monument-orbit-trace'}
               />
@@ -232,18 +232,17 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 cx="210"
                 cy="210"
                 r="60"
-                fill="#050505"
-                stroke="#FFFFFF"
-                strokeOpacity="0.22"
-                strokeWidth="1.25"
+                fill="#0A0B09"
+                stroke="#0A0B09"
+                strokeWidth="1.5"
               />
               <circle
                 cx="210"
                 cy="210"
-                r="69"
-                stroke="#75FF00"
-                strokeOpacity="0.26"
-                strokeWidth="1"
+                r="70"
+                stroke="#2C7A00"
+                strokeOpacity="0.35"
+                strokeWidth="1.2"
                 strokeDasharray="8 8"
                 className="orbit-ring-secondary"
               />
@@ -251,8 +250,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               <path
                 d="M225 144L174 217H208L194 276L247 201H213L225 144Z"
                 fill="#75FF00"
-                stroke="#050505"
-                strokeWidth="3"
+                stroke="#0A0B09"
+                strokeWidth="2.5"
                 strokeLinejoin="miter"
               />
             </g>
@@ -267,19 +266,19 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
             >
               <path
                 d="M 34 210 A 176 74 0 0 0 386 210"
-                stroke="#FFFFFF"
+                stroke="#0A0B09"
                 strokeOpacity="0.92"
                 strokeWidth="2.2"
               />
               {prefersReducedMotion ? (
                 <g transform="translate(362 246)">
-                  <circle r="11" stroke="#75FF00" strokeOpacity="0.45" strokeWidth="1.2" />
-                  <circle r="5.5" fill="#75FF00" stroke="#050505" strokeWidth="1.5" />
+                  <circle r="11" stroke="#2C7A00" strokeOpacity="0.55" strokeWidth="1.2" />
+                  <circle r="5.5" fill="#75FF00" stroke="#0A0B09" strokeWidth="1.75" />
                 </g>
               ) : (
                 <g>
-                  <circle r="12" stroke="#75FF00" strokeOpacity="0.42" strokeWidth="1.2" />
-                  <circle r="5.5" fill="#75FF00" stroke="#050505" strokeWidth="1.5" />
+                  <circle r="12" stroke="#2C7A00" strokeOpacity="0.55" strokeWidth="1.2" />
+                  <circle r="5.5" fill="#75FF00" stroke="#0A0B09" strokeWidth="1.75" />
                   <animateMotion dur="7.5s" repeatCount="indefinite">
                     <mpath href={`#${primaryPathId}`} />
                   </animateMotion>
@@ -292,8 +291,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               x="210"
               y="33"
               textAnchor="middle"
-              fill="#FFFFFF"
-              fillOpacity="0.38"
+              fill="#0A0B09"
+              fillOpacity="0.45"
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
             >
@@ -303,8 +302,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
               x="210"
               y="394"
               textAnchor="middle"
-              fill="#FFFFFF"
-              fillOpacity="0.38"
+              fill="#0A0B09"
+              fillOpacity="0.45"
               fontSize="9"
               fontFamily="JetBrains Mono, monospace"
             >
@@ -315,7 +314,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
       </div>
 
       {/* Interactive pillar readout synced to orbital plane inclination */}
-      <div className="mt-2 w-full max-w-[360px] border border-white/14 bg-[#0A0A0A]/95 p-3">
+      <div className="mt-2 w-full max-w-[360px] border border-[#0A0B09]/14 bg-[#F6F8F4] p-3">
         <div className="grid grid-cols-3 gap-1" role="tablist" aria-label="Dev Orbit pillars">
           {(Object.keys(HERO_PILLARS) as HeroPillarKey[]).map((key) => {
             const selected = activePillar === key;
@@ -328,8 +327,8 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
                 onClick={() => setActivePillar(key)}
                 className={`min-h-[36px] px-2 py-1 text-xs font-semibold tracking-[0.02em] transition-colors cursor-pointer whitespace-nowrap ${
                   selected
-                    ? 'bg-[#75FF00] text-[#050505]'
-                    : 'bg-transparent text-neutral-400 hover:text-white hover:bg-white/5'
+                    ? 'bg-[#75FF00] text-[#0A0B09]'
+                    : 'bg-transparent text-neutral-600 hover:text-[#0A0B09] hover:bg-[#0A0B09]/5'
                 }`}
               >
                 {HERO_PILLARS[key].label}
@@ -337,7 +336,7 @@ export const OrbitalGraphic: React.FC<{ className?: string }> = ({ className = '
             );
           })}
         </div>
-        <p className="mt-2.5 text-xs text-neutral-300 text-center leading-relaxed">
+        <p className="mt-2.5 text-xs text-neutral-700 text-center leading-relaxed">
           {activeConfig.summary}
         </p>
       </div>

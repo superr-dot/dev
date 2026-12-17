@@ -117,7 +117,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
     <section
       id="waitlist"
       aria-labelledby="waitlist-heading"
-      className="relative z-10 border-b border-white/12 bg-[#080808]/92 scroll-mt-16"
+      className="relative z-10 border-b border-[#0A0B09]/12 bg-[#F6F8F4]/90 scroll-mt-16"
     >
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-14 sm:py-20">
         <motion.div
@@ -130,18 +130,18 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
           {/* Left editorial column */}
           <div className="lg:col-span-5 space-y-6">
             <div>
-              <p className="font-mono text-xs text-[#75FF00] tracking-[0.06em] mb-3">
+              <p className="font-mono text-xs font-medium text-[#2C7A00] tracking-[0.06em] mb-3">
                 01. Early access · Pakistan
               </p>
               <h2
                 id="waitlist-heading"
-                className="font-display font-bold text-white text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.01em] [text-wrap:balance]"
+                className="font-display font-bold text-[#0A0B09] text-[clamp(2rem,3.6vw,3rem)] leading-[1.02] tracking-[-0.01em] [text-wrap:balance]"
               >
                 Join the waitlist.
               </h2>
             </div>
 
-            <p className="text-base leading-[1.65] text-neutral-300 max-w-[44ch]">
+            <p className="text-base leading-[1.65] text-neutral-700 max-w-[44ch]">
               The smartest room on campus isn’t a lecture hall—it’s the table where curious students
               compare notes. Open to undergrads across Pakistani universities and incoming entrance
               students preparing for university.
@@ -150,9 +150,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
             {!dbReady && (
               <div
                 role="status"
-                className="border border-amber-400/40 bg-amber-950/25 p-4 text-sm text-amber-100 leading-relaxed flex items-start gap-3"
+                className="border border-amber-400 bg-amber-50 p-4 text-sm text-amber-950 leading-relaxed flex items-start gap-3"
               >
-                <Info className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" aria-hidden="true" />
+                <Info className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   Waitlist storage is currently disconnected in this environment. The form is ready
                   to connect, and submissions will not be saved until a database is configured.
@@ -160,9 +160,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
               </div>
             )}
 
-            <div className="pt-4 border-t border-white/10 space-y-2">
-              <h3 className="text-sm font-semibold text-white">How we use your details</h3>
-              <p className="text-xs sm:text-sm leading-[1.6] text-neutral-400 max-w-[46ch]">
+            <div className="pt-4 border-t border-[#0A0B09]/12 space-y-2">
+              <h3 className="text-sm font-semibold text-[#0A0B09]">How we use your details</h3>
+              <p className="text-xs sm:text-sm leading-[1.6] text-neutral-600 max-w-[46ch]">
                 Your name, email, university or entrance track, and optional curiosity note are used
                 only to notify you when Dev Orbit opens and to shape our first student sessions
                 around what you want to learn. We won’t share or sell your email.
@@ -172,7 +172,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
 
           {/* Right waitlist form column */}
           <div className="lg:col-span-7">
-            <div className="border border-white/14 bg-[#0C0C0C] p-6 sm:p-8">
+            <div className="border border-[#0A0B09]/14 bg-white p-6 sm:p-8 shadow-[0_1px_2px_rgba(10,11,9,0.04)]">
               {result?.status === 'saved' ? (
                 <div
                   role="status"
@@ -182,29 +182,29 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                 >
                   <div className="flex items-start gap-3.5">
                     <CheckCircle2
-                      className="w-6 h-6 text-[#75FF00] shrink-0 mt-0.5"
+                      className="w-6 h-6 text-[#2C7A00] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div className="space-y-2">
-                      <h3 className="font-display font-bold text-3xl text-white leading-tight">
+                      <h3 className="font-display font-bold text-3xl text-[#0A0B09] leading-tight">
                         You’re on the waitlist, {result.name}.
                       </h3>
-                      <p className="text-base text-neutral-300 leading-relaxed">
-                        We saved <span className="text-white font-medium">{result.email}</span> (
+                      <p className="text-base text-neutral-700 leading-relaxed">
+                        We saved <span className="text-[#0A0B09] font-medium">{result.email}</span> (
                         {result.university}). We’ll reach out as soon as Dev Orbit opens for the
                         first cohort of students across Pakistan.
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-                    <p className="text-sm text-neutral-400">
+                  <div className="pt-5 border-t border-[#0A0B09]/12 flex flex-wrap items-center justify-between gap-4">
+                    <p className="text-sm text-neutral-600">
                       Know a classmate or friend preparing for university who’d love this?
                     </p>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 border border-white/20 text-sm font-medium text-white hover:border-[#75FF00] hover:text-[#75FF00] active:scale-[0.98] transition-colors cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 border border-[#0A0B09]/25 text-sm font-medium text-[#0A0B09] hover:border-[#0A0B09] hover:bg-[#75FF00] active:scale-[0.98] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Register another student
                     </button>
@@ -217,9 +217,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     <div>
                       <label
                         htmlFor="waitlist-name"
-                        className="block text-sm font-medium text-neutral-200 mb-2"
+                        className="block text-sm font-medium text-[#0A0B09] mb-2"
                       >
-                        Name <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                        Name <span className="text-[#2C7A00]" aria-hidden="true">*</span>
                       </label>
                       <input
                         ref={nameInputRef}
@@ -234,17 +234,17 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'waitlist-name-error' : undefined}
                         placeholder="Areeba Khan"
-                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-white text-[#0A0B09] placeholder:text-neutral-500 text-base border transition-colors ${
                           errors.name
-                            ? 'border-red-400 focus:border-red-400'
-                            : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                            ? 'border-red-600 focus:border-red-600'
+                            : 'border-[#0A0B09]/20 hover:border-[#0A0B09]/45 focus:border-[#0A0B09]'
                         }`}
                       />
                       {errors.name && (
                         <p
                           id="waitlist-name-error"
                           role="alert"
-                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-700"
                         >
                           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{errors.name}</span>
@@ -256,9 +256,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     <div>
                       <label
                         htmlFor="waitlist-email"
-                        className="block text-sm font-medium text-neutral-200 mb-2"
+                        className="block text-sm font-medium text-[#0A0B09] mb-2"
                       >
-                        Email <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                        Email <span className="text-[#2C7A00]" aria-hidden="true">*</span>
                       </label>
                       <input
                         id="waitlist-email"
@@ -273,17 +273,17 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'waitlist-email-error' : undefined}
                         placeholder="areeba@student.nust.edu.pk"
-                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                        className={`w-full min-h-[46px] px-3.5 py-2.5 bg-white text-[#0A0B09] placeholder:text-neutral-500 text-base border transition-colors ${
                           errors.email
-                            ? 'border-red-400 focus:border-red-400'
-                            : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                            ? 'border-red-600 focus:border-red-600'
+                            : 'border-[#0A0B09]/20 hover:border-[#0A0B09]/45 focus:border-[#0A0B09]'
                         }`}
                       />
                       {errors.email && (
                         <p
                           id="waitlist-email-error"
                           role="alert"
-                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                          className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-700"
                         >
                           <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>{errors.email}</span>
@@ -296,10 +296,10 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                   <div>
                     <label
                       htmlFor="waitlist-university"
-                      className="block text-sm font-medium text-neutral-200 mb-2"
+                      className="block text-sm font-medium text-[#0A0B09] mb-2"
                     >
                       University or Entrance Track{' '}
-                      <span className="text-[#75FF00]" aria-hidden="true">*</span>
+                      <span className="text-[#2C7A00]" aria-hidden="true">*</span>
                     </label>
 
                     <div
@@ -317,10 +317,10 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                             type="button"
                             aria-pressed={selected}
                             onClick={() => updateField('university', campus.fullName)}
-                            className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                            className={`min-h-[38px] px-3 py-1.5 text-xs border transition-colors cursor-pointer whitespace-nowrap ${
                               selected
-                                ? 'border-[#75FF00] bg-[#75FF00]/15 text-[#75FF00]'
-                                : 'border-white/15 bg-[#050505] text-neutral-300 hover:border-white/35 hover:text-white'
+                                ? 'border-[#0A0B09] bg-[#75FF00] text-[#0A0B09] font-semibold'
+                                : 'border-[#0A0B09]/16 bg-[#F6F8F4] text-neutral-800 font-medium hover:border-[#0A0B09]/45 hover:text-[#0A0B09]'
                             }`}
                           >
                             {campus.shortName}
@@ -344,10 +344,10 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                         errors.university ? 'waitlist-university-error' : undefined
                       }
                       placeholder="Tap above or type any university (NUST, FAST, LUMS, NED, ITU, FSc/A-Levels...)"
-                      className={`w-full min-h-[46px] px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors ${
+                      className={`w-full min-h-[46px] px-3.5 py-2.5 bg-white text-[#0A0B09] placeholder:text-neutral-500 text-base border transition-colors ${
                         errors.university
-                          ? 'border-red-400 focus:border-red-400'
-                          : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                          ? 'border-red-600 focus:border-red-600'
+                          : 'border-[#0A0B09]/20 hover:border-[#0A0B09]/45 focus:border-[#0A0B09]'
                       }`}
                     />
                     <datalist id="pk-universities">
@@ -360,7 +360,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       <p
                         id="waitlist-university-error"
                         role="alert"
-                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-700"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{errors.university}</span>
@@ -373,13 +373,13 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     <div className="flex items-baseline justify-between gap-4 mb-2">
                       <label
                         htmlFor="waitlist-curiosity"
-                        className="block text-sm font-medium text-neutral-200"
+                        className="block text-sm font-medium text-[#0A0B09]"
                       >
                         What are you curious about?{' '}
-                        <span className="text-neutral-500 font-normal">(Optional)</span>
+                        <span className="text-neutral-600 font-normal">(Optional)</span>
                       </label>
                       {form.curiosity.length > 0 && (
-                        <span className="font-mono text-xs text-neutral-400 tabular-nums">
+                        <span className="font-mono text-xs text-neutral-600 tabular-nums">
                           {form.curiosity.length}/{WAITLIST_CONSTRAINTS.curiosity.maxLength}
                         </span>
                       )}
@@ -398,10 +398,10 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                             type="button"
                             aria-pressed={active}
                             onClick={() => handleToggleStarter(topic)}
-                            className={`min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                            className={`min-h-[38px] px-3 py-1.5 text-xs border transition-colors cursor-pointer whitespace-nowrap ${
                               active
-                                ? 'border-[#75FF00] bg-[#75FF00]/15 text-[#75FF00]'
-                                : 'border-white/15 bg-[#050505] text-neutral-300 hover:border-white/35 hover:text-white'
+                                ? 'border-[#0A0B09] bg-[#75FF00] text-[#0A0B09] font-semibold'
+                                : 'border-[#0A0B09]/16 bg-[#F6F8F4] text-neutral-800 font-medium hover:border-[#0A0B09]/45 hover:text-[#0A0B09]'
                             }`}
                           >
                             {active ? `− ${topic}` : `+ ${topic}`}
@@ -420,17 +420,17 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       aria-invalid={Boolean(errors.curiosity)}
                       aria-describedby={errors.curiosity ? 'waitlist-curiosity-error' : undefined}
                       placeholder="Tap any topics above or write your own—a tool you want to understand, a project idea, or a question you’ve been thinking about"
-                      className={`w-full px-3.5 py-2.5 bg-[#050505] text-white placeholder:text-neutral-500 text-base border transition-colors resize-y ${
+                      className={`w-full px-3.5 py-2.5 bg-white text-[#0A0B09] placeholder:text-neutral-500 text-base border transition-colors resize-y ${
                         errors.curiosity
-                          ? 'border-red-400 focus:border-red-400'
-                          : 'border-white/18 hover:border-white/35 focus:border-[#75FF00]'
+                          ? 'border-red-600 focus:border-red-600'
+                          : 'border-[#0A0B09]/20 hover:border-[#0A0B09]/45 focus:border-[#0A0B09]'
                       }`}
                     />
                     {errors.curiosity && (
                       <p
                         id="waitlist-curiosity-error"
                         role="alert"
-                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-300"
+                        className="mt-2 flex items-center gap-1.5 text-xs sm:text-sm text-red-700"
                       >
                         <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                         <span>{errors.curiosity}</span>
@@ -444,9 +444,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       role="status"
                       aria-live="polite"
                       data-testid="waitlist-duplicate"
-                      className="border border-[#75FF00]/40 bg-[#75FF00]/8 p-4 flex items-start gap-3 text-sm text-neutral-100"
+                      className="border border-[#2C7A00]/40 bg-[#75FF00]/18 p-4 flex items-start gap-3 text-sm text-[#0A0B09]"
                     >
-                      <Info className="w-4 h-4 text-[#75FF00] shrink-0 mt-0.5" aria-hidden="true" />
+                      <Info className="w-4 h-4 text-[#2C7A00] shrink-0 mt-0.5" aria-hidden="true" />
                       <p>{result.message} No need to submit again—we’ll email you when we open.</p>
                     </div>
                   )}
@@ -455,10 +455,10 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     <div
                       role="alert"
                       data-testid="waitlist-error"
-                      className="border border-red-400/50 bg-red-950/30 p-4 flex items-start gap-3 text-sm text-red-100"
+                      className="border border-red-300 bg-red-50 p-4 flex items-start gap-3 text-sm text-red-900"
                     >
                       <AlertCircle
-                        className="w-4 h-4 text-red-300 shrink-0 mt-0.5"
+                        className="w-4 h-4 text-red-700 shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <p>{result.message}</p>
@@ -470,7 +470,7 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[48px] px-7 py-3 bg-[#75FF00] text-[#050505] text-base font-semibold tracking-[-0.01em] hover:bg-[#8BFF26] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed transition-[background-color,transform,opacity] duration-150 cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto min-h-[48px] px-7 py-3 bg-[#75FF00] text-[#0A0B09] text-base font-semibold tracking-[-0.01em] hover:bg-[#64E000] active:scale-[0.98] disabled:opacity-65 disabled:cursor-not-allowed transition-[background-color,transform,opacity] duration-150 cursor-pointer whitespace-nowrap"
                     >
                       {submitting ? (
                         <>
@@ -485,9 +485,9 @@ export const WaitlistSection: React.FC<WaitlistSectionProps> = ({
                       )}
                     </button>
 
-                    <p className="text-xs text-neutral-400">
+                    <p className="text-xs text-neutral-600">
                       Required fields marked with{' '}
-                      <span className="text-[#75FF00]" aria-hidden="true">
+                      <span className="text-[#2C7A00] font-semibold" aria-hidden="true">
                         *
                       </span>
                       <span className="sr-only">an asterisk</span>

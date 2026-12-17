@@ -11,24 +11,26 @@ const SERVER_TIME_TOKEN = '__SERVER_TIMESTAMP__';
 
 function makeValidPayload() {
   return {
-    name: 'Maya Lin',
-    email: 'maya.lin@berkeley.edu',
-    university: 'UC Berkeley',
+    name: 'Areeba Khan',
+    email: 'areeba@student.nust.edu.pk',
+    university: 'National University of Sciences & Technology (NUST)',
     curiosity: 'AI agents and open-source tooling',
     emailHash: VALID_HASH,
     createdAt: SERVER_TIME_TOKEN,
   };
 }
 
-test('firestore.rules includes default-deny safety net and write-once waitlist_signups rules', () => {
+test('firestore.rules includes default-deny safety net, verified-admin checks, and write-once waitlist rules', () => {
   const rules = fs.readFileSync('firestore.rules', 'utf8');
   assert.match(rules, /rules_version\s*=\s*'2';/);
   assert.match(rules, /match \/\{document=\*\*\}\s*\{\s*allow read, write: if false;/);
+  assert.match(rules, /request\.auth\.token\.email_verified == true/);
+  assert.match(rules, /match \/admins\/\{adminUid\}/);
   assert.match(rules, /match \/waitlist_signups\/\{emailHash\}/);
-  assert.match(rules, /allow get: if false;/);
-  assert.match(rules, /allow list: if false;/);
+  assert.match(rules, /allow get: if isValidEmailHash\(emailHash\) && isAdmin\(\);/);
+  assert.match(rules, /allow list: if isAdmin\(\);/);
   assert.match(rules, /allow update: if false;/);
-  assert.match(rules, /allow delete: if false;/);
+  assert.match(rules, /allow delete: if isValidEmailHash\(emailHash\) && isAdmin\(\);/);
   assert.match(rules, /data\.createdAt == request\.time/);
 });
 
@@ -85,9 +87,12 @@ test('Dirty Dozen #9: rejects invalid field types', () => {
   assert.equal(validateWaitlistPayloadForRules(payload, VALID_HASH).allowed, false);
 });
 
-test('Dirty Dozen #10-12: rules strictly deny update, get, and list on waitlist_signups', () => {
+test('Dirty Dozen #10-12: rules enforce immutable updates, verified admin email, and non-escalatable /admins collection', () => {
   const rules = fs.readFileSync('firestore.rules', 'utf8');
   assert.equal(rules.includes('allow update: if false;'), true);
-  assert.equal(rules.includes('allow get: if false;'), true);
-  assert.equal(rules.includes('allow list: if false;'), true);
+  assert.equal(rules.includes('request.auth.token.email_verified == true'), true);
+  assert.match(
+    rules,
+    /match \/admins\/\{adminUid\}[\s\S]*allow list: if false;[\s\S]*allow create: if false;[\s\S]*allow update: if false;[\s\S]*allow delete: if false;/
+  );
 });

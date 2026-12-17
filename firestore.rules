@@ -18,6 +18,19 @@ service cloud.firestore {
       return request.resource.data;
     }
 
+    function isVerifiedUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    // Bootstrapped owner email (verified only) OR explicit server-managed /admins/{uid} doc
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'drjcracker@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
     function isValidWaitlistSignup(data, docId) {
       return data.keys().hasAll(['name', 'email', 'university', 'curiosity', 'emailHash', 'createdAt'])
         && data.keys().hasOnly(['name', 'email', 'university', 'curiosity', 'emailHash', 'createdAt'])
@@ -40,16 +53,26 @@ service cloud.firestore {
         && data.createdAt == request.time;
     }
 
-    // Write-once public waitlist dropbox:
-    // - No public read/list (strict PII isolation)
-    // - No update/delete (enforces atomic duplicate prevention per emailHash)
-    match /waitlist_signups/{emailHash} {
-      allow get: if false;
+    // Server-managed admin allowlist (strictly immutable from client SDKs)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && isValidId(adminUid) && request.auth.uid == adminUid;
       allow list: if false;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // Write-once public waitlist dropbox with strict verified-admin read/list/delete:
+    // - Public visitors can ONLY create a valid, non-duplicate document keyed by SHA-256 emailHash.
+    // - Only verified Dev Orbit administrators can read, list, or delete waitlist entries.
+    // - Updates remain permanently disabled to preserve atomic write-once duplicate prevention.
+    match /waitlist_signups/{emailHash} {
+      allow get: if isValidEmailHash(emailHash) && isAdmin();
+      allow list: if isAdmin();
       allow create: if isValidEmailHash(emailHash)
         && isValidWaitlistSignup(incoming(), emailHash);
       allow update: if false;
-      allow delete: if false;
+      allow delete: if isValidEmailHash(emailHash) && isAdmin();
     }
   }
 }

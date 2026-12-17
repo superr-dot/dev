@@ -25,8 +25,8 @@ export const OrbitalBackground: React.FC = () => {
             cy="350"
             rx="310"
             ry="132"
-            stroke="#75FF00"
-            strokeOpacity="0.11"
+            stroke="#2C7A00"
+            strokeOpacity="0.14"
             strokeWidth="1"
           />
           <ellipse
@@ -34,15 +34,15 @@ export const OrbitalBackground: React.FC = () => {
             cy="350"
             rx="235"
             ry="96"
-            stroke="#FFFFFF"
-            strokeOpacity="0.06"
+            stroke="#0A0B09"
+            strokeOpacity="0.08"
             strokeWidth="1"
             strokeDasharray="4 14"
           />
         </g>
         <g className="orbit-ring-outer">
-          <circle cx="350" cy="48" r="2.75" fill="#75FF00" fillOpacity="0.5" />
-          <circle cx="350" cy="48" r="7.5" stroke="#75FF00" strokeOpacity="0.16" strokeWidth="1" />
+          <circle cx="350" cy="48" r="2.75" fill="#75FF00" stroke="#0A0B09" strokeWidth="1" />
+          <circle cx="350" cy="48" r="7.5" stroke="#2C7A00" strokeOpacity="0.22" strokeWidth="1" />
         </g>
       </svg>
 
@@ -59,8 +59,8 @@ export const OrbitalBackground: React.FC = () => {
             cy="320"
             rx="280"
             ry="108"
-            stroke="#FFFFFF"
-            strokeOpacity="0.075"
+            stroke="#0A0B09"
+            strokeOpacity="0.08"
             strokeWidth="1"
           />
           <ellipse
@@ -68,15 +68,15 @@ export const OrbitalBackground: React.FC = () => {
             cy="320"
             rx="200"
             ry="76"
-            stroke="#75FF00"
-            strokeOpacity="0.07"
+            stroke="#2C7A00"
+            strokeOpacity="0.12"
             strokeWidth="1"
             strokeDasharray="3 12"
           />
         </g>
         <g className="orbit-ring-secondary">
-          <circle cx="570" cy="320" r="2.5" fill="#FFFFFF" fillOpacity="0.35" />
-          <circle cx="70" cy="320" r="2.25" fill="#75FF00" fillOpacity="0.4" />
+          <circle cx="570" cy="320" r="2.5" fill="#0A0B09" fillOpacity="0.28" />
+          <circle cx="70" cy="320" r="2.5" fill="#75FF00" stroke="#0A0B09" strokeWidth="0.9" />
         </g>
       </svg>
 
@@ -93,13 +93,13 @@ export const OrbitalBackground: React.FC = () => {
             cy="340"
             rx="300"
             ry="120"
-            stroke="#75FF00"
-            strokeOpacity="0.09"
+            stroke="#2C7A00"
+            strokeOpacity="0.12"
             strokeWidth="1"
           />
         </g>
         <g className="orbit-ring-primary">
-          <circle cx="340" cy="64" r="2.5" fill="#75FF00" fillOpacity="0.45" />
+          <circle cx="340" cy="64" r="2.5" fill="#75FF00" stroke="#0A0B09" strokeWidth="0.9" />
         </g>
       </svg>
     </div>

@@ -8,12 +8,13 @@ Dev Orbit is a student-led Pakistani university community for undergraduate and 
 
 ## Highlights
 
-- **Bespoke Editorial Identity**: Built around near-black (`#050505`), crisp white (`#FFFFFF`), and selective neon lime (`#75FF00`), paired with condensed `Barlow Condensed` display headlines and `DM Sans` body typography.
+- **Bespoke Editorial Identity**: Built around crisp white (`#FFFFFF`), warm off-white surfaces (`#F6F8F4`), deep carbon ink (`#0A0B09`), and selective neon lime (`#75FF00`), paired with condensed `Barlow Condensed` display headlines and `DM Sans` body typography.
 - **Moving Orbit-and-Lightning Logo**: A live SVG brand emblem with front/back orbital depth layering, an orbiting neon satellite, and a sculptural interactive hero monument that pivots orbital planes across **Explore**, **Connect**, and **Create**.
 - **Built for Pakistani University & Entrance Students**: Includes quick-select and searchable autocomplete for major Pakistani universities (NUST, FAST-NUCES, LUMS, GIKI, IBA Karachi, UET Lahore, COMSATS, NED, ITU, PIEAS, QAU, Habib, and more) alongside an explicit **Entrance / Pre-University** track for FSc, A-Levels, NET/ECAT/SAT, and gap-year students.
-- **Real Firebase Firestore Waitlist**:
+- **Real Firebase Firestore Waitlist & Admin Export Console**:
   - Client-side and server-side validation synchronized with `firebase-blueprint.json` and `firestore.rules`.
-  - Write-once public dropbox (`waitlist_signups/{emailHash}`) keyed by a deterministic SHA-256 hash of the normalized email—preventing duplicate signups atomically while keeping student PII completely unreadable from public clients (`allow get, list, update, delete: if false`).
+  - Write-once public dropbox (`waitlist_signups/{emailHash}`) keyed by a deterministic SHA-256 hash of the normalized email—preventing duplicate signups atomically while restricting `get`, `list`, and `delete` strictly to verified Dev Orbit administrators.
+  - Built-in **Admin Console (`/#admin` or footer `Admin` link)** protected by Firebase Google Sign-In with live search, campus/entrance filtering, formula-safe **CSV download**, **JSON download**, email list copy, and safe test-entry removal.
   - Interactive **"What are you curious about?"** topic starters and direct **"Add to my curiosity note"** actions from upcoming campus tracks.
 - **Accessible & Reduced-Motion First**: Semantic landmarks, visible focus rings, `>= 44px` mobile touch targets, WCAG AA contrast, and full `prefers-reduced-motion` support across CSS, SVG, and Framer Motion (`motion/react`).
 
@@ -52,14 +53,18 @@ Dev Orbit is a student-led Pakistani university community for undergraduate and 
     │   ├── ThemesSection.tsx         # Interactive expandable Explore / Connect / Create ledger
     │   ├── TrendingTracksSection.tsx # Upcoming student tracks bento grid
     │   ├── WhoShouldJoinSection.tsx  # Inclusive roster welcoming beginners, entrance students, builders & more
-    │   ├── FinalCtaAndFooter.tsx     # Closing call to action & quiet footer
+    │   ├── FinalCtaAndFooter.tsx     # Closing call to action & quiet footer (includes Admin link)
+    │   ├── AdminDashboard.tsx        # Protected Google-auth waitlist viewer, campus filters & CSV/JSON export
     │   └── ErrorBoundary.tsx         # Graceful runtime error fallback
     ├── services/                     # Firebase SDK & Firestore persistence layer
     │   ├── firebase.ts               # App initialization, connection check, structured error helpers
-    │   └── waitlistService.ts        # Waitlist submission, SHA-256 duplicate protection, error mapping
+    │   ├── waitlistService.ts        # Waitlist submission, SHA-256 duplicate protection, error mapping
+    │   └── adminWaitlistService.ts   # Admin Google Sign-In, bounded paginated reads & record deletion
     └── utils/                        # Pure decoupled logic + unit tests
         ├── waitlistValidation.ts     # Form validation, email normalization, SHA-256 hashing, rule mirror
         ├── waitlistValidation.test.ts
+        ├── waitlistExport.ts         # Filtering, summary metrics, formula-safe CSV & JSON serialization
+        ├── waitlistExport.test.ts
         ├── curiosityTopics.ts        # Pure curiosity topic starter toggle helpers
         └── curiosityTopics.test.ts
 ```
@@ -103,7 +108,7 @@ npm run build  # Production bundle in dist/
 ### Run Unit & Security Invariant Tests
 
 ```bash
-npx tsx --test src/utils/waitlistValidation.test.ts src/utils/curiosityTopics.test.ts firestore.rules.test.ts
+npx tsx --test src/utils/waitlistValidation.test.ts src/utils/waitlistExport.test.ts src/utils/curiosityTopics.test.ts firestore.rules.test.ts
 ```
 
 ### Lint Firestore Security Rules
@@ -127,7 +132,13 @@ Submissions are stored in `/waitlist_signups/{emailHash}`, where `{emailHash}` i
 | `emailHash` | `string` | 64 lowercase hex chars matching doc ID |
 | `createdAt` | `timestamp` | Enforced to equal `request.time` |
 
-Because `firestore.rules` permits `create` only on valid new `{emailHash}` documents and strictly denies `get`, `list`, `update`, and `delete`, duplicate submissions are rejected server-side without exposing any student email addresses publicly.
+Because `firestore.rules` permits public `create` only on valid new `{emailHash}` documents, permanently denies `update`, and restricts `get`, `list`, and `delete` to verified Dev Orbit administrators, duplicate submissions are rejected server-side while keeping student PII inaccessible to visitors.
+
+### Accessing the Admin Console & Exports
+
+1. Open `/#admin` (or click **Admin** in the site footer) and click **Sign in with Google** with the authorized owner account.
+2. Search by student name, email, university, or curiosity topic, filter by campus or **Entrance / Pre-University**, copy deduplicated email addresses, or click **Download CSV** / **Download JSON** (CSV output escapes spreadsheet formula characters automatically).
+3. **Deploying on Vercel or a custom domain:** Add your live domain (for example, `your-app.vercel.app` or `devorbit.pk`) under **Firebase Console → Authentication → Settings → Authorized domains** so Google Sign-In works on that host.
 
 > **Before public launch:** Review `firestore.rules` in your Firebase Console to confirm it matches your organization's security and moderation policies.
 
